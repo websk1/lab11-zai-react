@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "question": "Skąd pochodzą dane o częściach?",
+    "answer": "Listy części importujemy z plików CSV w katalogu media. Każdy plik ma postać NUMER_parts.csv i jest powiązany z zestawem o tym samym numerze."
+  },
+  {
+    "id": 2,
+    "question": "Jak obliczana jest wartość klocka?",
+    "answer": "Wartość to ilość pomnożona przez cenę jednostkową (domyślnie 0,12 PLN). Możesz zmieniać ilość przyciskami minus i plus — wartość przelicza się automatycznie."
+  },
+  {
+    "id": 3,
+    "question": "Czy mogę zapisać postęp pracy?",
+    "answer": "Tak. Na stronie części użyj przycisku Zapisz SET — dane trafią do localStorage przeglądarki. Po ponownym wejściu na ten sam zestaw możesz je przywrócić."
+  },
+  {
+    "id": 4,
+    "question": "Jak pobrać listę do pliku?",
+    "answer": "Użyj przycisku Pobierz CSV i podaj nazwę pliku, albo Generuj PDF aby utworzyć dokument z aktualną tabelą."
+  },
+  {
+    "id": 5,
+    "question": "Gdzie znajdę instrukcję budowy?",
+    "answer": "Na stronie Zestawy przy kafelku zestawu pojawi się link Instrukcja, jeśli w katalogu media istnieje plik PDF o nazwie NUMER_instruction.pdf."
+  },
+  {
+    "id": 6,
+    "question": "Co robi formularz kontaktowy?",
+    "answer": "Wiadomość z pól Autor, Tytuł i Treść jest zapisywana w lokalnej bazie SQLite na serwerze aplikacji — możesz ją zweryfikować przez endpoint GET /api/contact (tryb deweloperski)."
+  }
+]
