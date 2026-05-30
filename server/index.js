@@ -12,10 +12,13 @@ const ROOT = path.join(__dirname, '..');
 const FAQ_PATH = path.join(ROOT, 'public', 'faq.json');
 
 const DEFAULT_UNIT_PRICE = 0.12;
-const PORT = 3001;
+const PORT = Number(process.env.PORT) || 3001;
+const DIST_DIR = path.join(ROOT, 'dist');
 
 const app = express();
-app.use(cors());
+if (process.env.NODE_ENV !== 'production') {
+  app.use(cors());
+}
 app.use(express.json());
 app.use('/media', express.static(MEDIA_DIR));
 
@@ -77,6 +80,16 @@ app.get('/api/contact', (_req, res) => {
   res.json(getContacts());
 });
 
-app.listen(PORT, () => {
-  console.log(`Brick Lister API: http://localhost:${PORT}`);
+if (fs.existsSync(DIST_DIR)) {
+  app.use(express.static(DIST_DIR));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api') || req.path.startsWith('/media')) {
+      return next();
+    }
+    res.sendFile(path.join(DIST_DIR, 'index.html'));
+  });
+}
+
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Brick Lister: http://localhost:${PORT}`);
 });

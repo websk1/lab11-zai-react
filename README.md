@@ -47,11 +47,23 @@ Oba procesy startują jednocześnie.
 
 ```bash
 npm run build
-npm run dev:server
+npm run start
 ```
 
-Serwer API musi działać obok zbudowanego frontendu.
+Jeden proces serwuje API, `media/` oraz frontend z `dist/`.
 
-## Dane testowe
+## Docker
 
-Skopiuj pliki z archiwum ZAW do `media/`. W repozytorium jest zestaw przykładowy (m.in. **6541** z pełną listą CSV).
+```bash
+docker build -t brick-lister .
+docker run -p 3000:3000 brick-lister
+```
+
+Aplikacja: http://localhost:3000
+
+Opcjonalnie trwały wolumen na bazę kontaktów:
+
+```bash
+docker run -p 3000:3000 -v brick-data:/app/server/data brick-lister
+```
+

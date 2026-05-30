@@ -1,0 +1,13 @@
+node_modules
+dist
+.git
+.gitignore
+.idea
+server/data
+*.db
+ZAI-Lab11.odt
+ZAI-Lab11.pdf
+ZAW-React_brick-app_task-data
+README.md
+.cursor
+*.md
